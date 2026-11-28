@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PrFactory Pro</string>
+    <string name="title_activity_main">PrFactory Pro</string>
+    <string name="package_name">com.rocky7788.prfactory</string>
+    <string name="custom_url_scheme">com.rocky7788.prfactory</string>
+</resources>
