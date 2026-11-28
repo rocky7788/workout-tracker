@@ -1,0 +1,19 @@
+# Secrets & environment files
+.env
+.env.*
+android/local.properties
+
+# Heavy dependencies & local media
+node_modules/
+www/assets/gifs/
+
+# Android & Gradle build outputs
+android/.gradle/
+android/build/
+android/app/build/
+*.apk
+*.aab
+
+# OS files
+.DS_Store
+Thumbs.db
