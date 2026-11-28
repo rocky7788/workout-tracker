@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#07090E" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>IronPulse Pro — Adaptive Gym & Fitness OS</title>
+  <title>PR FACTORY </title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +55,7 @@
       backdrop-filter: blur(14px);
     }
     .glass-elevated {
-      background: linear-gradient(160deg, rgba(30, 41, 61, 0.9) 0%, rgba(17, 24, 39, 0.96) 100%);
+      background: linear-gradient(160deg, rgba(30, 41, 61, 0.92) 0%, rgba(17, 24, 39, 0.97) 100%);
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .volt-glow { box-shadow: 0 0 24px rgba(184, 255, 0, 0.22); }
@@ -68,7 +68,9 @@
     .animate-in { animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-    input[type=number] { -moz-appearance: textfield; }
+    input[type=number] { -moz-appearance: textfield;
+    appearance: textfield;
+  }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -76,7 +78,6 @@
   <!-- ==================== MANDATORY ONBOARDING WIZARD ==================== -->
   <div id="onboardingScreen" class="hidden fixed inset-0 z-50 bg-obsidian overflow-y-auto">
     <div class="max-w-lg mx-auto min-h-screen flex flex-col justify-between p-5 pb-8">
-      <!-- Top Wizard Progress -->
       <div>
         <div class="flex items-center justify-between mb-6 pt-1">
           <div class="flex items-center gap-2.5">
@@ -84,7 +85,7 @@
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
             <div>
-              <span class="font-display font-extrabold text-lg tracking-tight text-white">IRON<span class="text-volt">PULSE</span></span>
+              <span class="font-display font-extrabold text-lg tracking-tight text-white">PR<span class="text-volt">FACTORY</span></span>
               <p class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Athlete Calibration</p>
             </div>
           </div>
@@ -127,15 +128,15 @@
             <div class="grid grid-cols-3 gap-2.5">
               <div>
                 <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Height (cm) *</label>
-                <input id="obHeight" type="number" min="120" max="230" placeholder="175" oninput="updateObPreview()" class="w-full bg-obsidian/90 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm font-mono-num text-white focus:border-volt focus:outline-none">
+                <input id="obHeight" type="number" min="120" max="230" placeholder="175" oninput="updateObPreview()" class="w-full bg-obsidian/90 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm font-mono-num text-white focus:border-volt focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Current (kg) *</label>
-                <input id="obWeight" type="number" step="0.1" min="30" max="250" placeholder="85.0" oninput="updateObPreview()" class="w-full bg-obsidian/90 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm font-mono-num text-white focus:border-volt focus:outline-none">
+                <input id="obWeight" type="number" step="0.1" min="30" max="250" placeholder="85.0" oninput="updateObPreview()" class="w-full bg-obsidian/90 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm font-mono-num text-white focus:border-volt focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Target (kg) *</label>
-                <input id="obTargetWeight" type="number" step="0.1" min="30" max="250" placeholder="76.0" oninput="updateObPreview()" class="w-full bg-obsidian/90 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm font-mono-num text-white focus:border-volt focus:outline-none">
+                <input id="obTargetWeight" type="number" step="0.1" min="30" max="250" placeholder="76.0" oninput="updateObPreview()" class="w-full bg-obsidian/90 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm font-mono-num text-white focus:border-volt focus:outline-none">
               </div>
             </div>
 
@@ -240,7 +241,7 @@
                   <button type="button" onclick="setObEquipPreset('basic')" class="text-[10px] font-bold text-slate-400 hover:text-white">Reset Basic</button>
                 </div>
               </div>
-              <div id="obEquipmentGrid" class="grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-1"></div>
+              <div id="obEquipmentGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-1"></div>
             </div>
 
             <div>
@@ -256,7 +257,6 @@
         </div>
       </div>
 
-      <!-- Wizard Footer Navigation -->
       <div class="pt-4">
         <p id="obErrorMsg" class="hidden text-xs text-rose-400 font-medium text-center mb-2.5"></p>
         <div class="flex gap-2.5">
@@ -281,7 +281,7 @@
           </div>
           <div>
             <div class="flex items-center gap-1.5">
-              <h1 class="font-display font-extrabold text-base tracking-tight text-white leading-none">IRON<span class="text-volt">PULSE</span></h1>
+              <h1 class="font-display font-extrabold text-base tracking-tight text-white leading-none">PR<span class="text-volt">FACTORY</span></h1>
               <span id="headerGoalTag" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-volt/15 text-volt">Fat Loss</span>
             </div>
             <p id="headerSubtitle" class="text-[11px] text-slate-400 mt-0.5">Athlete Profile</p>
@@ -289,9 +289,6 @@
         </div>
 
         <div class="flex items-center gap-1.5">
-          <div id="headerStreakBadge" class="hidden sm:flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[11px] font-mono-num font-bold" title="Weekly Streak">
-            🔥 <span id="streakCountText">1</span>w
-          </div>
           <button onclick="openPlateCalcModal()" class="p-2 rounded-xl bg-surfaceElevated hover:bg-slate-800 border border-white/10 text-cyanGlow transition-colors" title="Barbell Plate Calculator">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9v6m3-8v10m10-10v10m3-8v6M7 12h10"/></svg>
           </button>
@@ -311,13 +308,12 @@
 
       <!-- ==================== TAB 1: MY PLAN ==================== -->
       <section id="tab-plan" class="space-y-4 animate-in">
-        <!-- Hero Athlete Strip -->
         <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
           <div class="flex items-start justify-between gap-3">
             <div>
               <p class="text-[11px] font-bold uppercase tracking-wider text-volt" id="planSplitBadge">5-Day Push Pull Legs</p>
               <h2 class="font-display text-xl font-extrabold text-white mt-0.5" id="planHeroTitle">Custom Transformation Plan</h2>
-              <p class="text-xs text-slate-400 mt-1" id="planHeroMeta">Focus: Chest, Abs • 60 min/session • 8 Equipment Items</p>
+              <p class="text-xs text-slate-400 mt-1" id="planHeroMeta">Focus: Chest, Abs • 60 min/session</p>
             </div>
             <button onclick="openProfileEditor()" class="shrink-0 text-xs font-semibold text-cyanGlow bg-cyanGlow/10 hover:bg-cyanGlow/20 border border-cyanGlow/25 px-3 py-1.5 rounded-xl transition-colors">
               Re-Calibrate
@@ -339,14 +335,12 @@
             </div>
           </div>
 
-          <!-- 7-Day Consistency Strip -->
           <div class="mt-3 pt-3 border-t border-white/5 flex items-center justify-between">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Last 7 Days Activity</span>
             <div id="sevenDayDots" class="flex items-center gap-1.5"></div>
           </div>
         </div>
 
-        <!-- Day Selector Pills + Regenerate -->
         <div class="flex items-center justify-between gap-2">
           <div id="planDayPills" class="flex gap-2 overflow-x-auto no-scrollbar py-0.5 flex-1"></div>
           <button onclick="regenerateCurrentPlan()" class="shrink-0 px-3 py-2 rounded-xl bg-surfaceElevated hover:bg-slate-800 border border-white/10 text-xs font-semibold text-slate-200 flex items-center gap-1" title="Generate fresh exercise variation">
@@ -355,7 +349,6 @@
           </button>
         </div>
 
-        <!-- Active Day Exercises List -->
         <div id="planDayContent" class="space-y-2.5"></div>
       </section>
 
@@ -388,7 +381,6 @@
 
       <!-- ==================== TAB 3: CARDIO, CYCLING & FUEL ==================== -->
       <section id="tab-cardio" class="hidden space-y-4 animate-in">
-        <!-- Daily Protein & Hydration Card -->
         <div class="glass-card rounded-2xl p-4 space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -398,7 +390,6 @@
             <button onclick="resetTodayFuel()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-400">Reset Today</button>
           </div>
 
-          <!-- Protein Progress -->
           <div class="bg-obsidian/80 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between text-xs">
               <span class="font-bold text-slate-300">Protein Intake</span>
@@ -415,7 +406,6 @@
             </div>
           </div>
 
-          <!-- Water Intake Glasses -->
           <div class="bg-obsidian/80 border border-slate-800 rounded-xl p-3.5 space-y-2">
             <div class="flex items-center justify-between text-xs">
               <span class="font-bold text-slate-300">Water Intake (250ml glasses)</span>
@@ -425,7 +415,6 @@
           </div>
         </div>
 
-        <!-- Morning Cycling & Cardio Logger -->
         <div class="glass-card rounded-2xl p-4 space-y-3.5">
           <div class="flex items-center justify-between">
             <div>
@@ -465,7 +454,6 @@
 
       <!-- ==================== TAB 4: WEIGHT & STATS ==================== -->
       <section id="tab-progress" class="hidden space-y-4 animate-in">
-        <!-- Body Weight Logger & Trend -->
         <div class="glass-card rounded-2xl p-4 space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -506,7 +494,6 @@
           <div id="weightHistoryList" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
         </div>
 
-        <!-- Body Tape Measurements -->
         <div class="glass-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -523,7 +510,6 @@
           <div id="measurementsHistoryList" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
         </div>
 
-        <!-- Strength Lift Progression -->
         <div class="glass-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h2 class="font-display text-base font-extrabold text-white">Lift Strength Curve</h2>
@@ -532,7 +518,6 @@
           <div id="strengthChartContainer" class="bg-obsidian/80 border border-slate-800 rounded-xl p-3 h-36 flex items-center justify-center"></div>
         </div>
 
-        <!-- Completed Sessions History -->
         <div class="glass-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="font-display text-base font-extrabold text-white">Workout Log History</h2>
@@ -582,6 +567,67 @@
         </button>
       </div>
     </nav>
+  </div>
+
+  <!-- ==================== MODAL: EXERCISE GIF DEMO + MUSCLE FOCUS MARKING ==================== -->
+  <div id="demoModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="glass-elevated rounded-2xl w-full max-w-md p-4 sm:p-5 space-y-3.5 max-h-[90vh] overflow-y-auto animate-in">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="demoPrimaryBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-volt/15 text-volt">Primary: Chest</span>
+            <span id="demoSecondaryBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-cyanGlow/10 text-cyanGlow">Secondary: Triceps</span>
+            <span id="demoEquipBadge" class="text-[10px] font-mono-num text-slate-300 bg-slate-800 px-2 py-0.5 rounded">Barbell</span>
+          </div>
+          <h3 id="demoExTitle" class="font-display text-lg font-extrabold text-white mt-1">Barbell Bench Press</h3>
+          <p id="demoDatasetMatchedName" class="text-[10px] font-mono-num text-slate-400"></p>
+        </div>
+        <button onclick="closeDemoModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <!-- Looping GIF Viewport + Missing GIF Fallback -->
+      <div class="bg-obsidian border border-slate-800 rounded-2xl overflow-hidden relative">
+        <div class="flex items-center justify-between px-3 py-1.5 bg-slate-900/90 border-b border-white/5 text-[10px] font-mono-num">
+          <span class="text-volt font-bold" id="demoTempoCue">Tempo: 2s Lower • 1s Press</span>
+          <span id="demoGifStatus" class="text-cyanGlow">● Loop GIF</span>
+        </div>
+
+        <div class="relative w-full h-60 flex items-center justify-center bg-white">
+          <img id="demoGifPlayer" src="" alt="Exercise Form GIF" class="max-h-full max-w-full object-contain hidden" />
+
+          <div id="demoGifFallback" class="hidden flex-col items-center justify-center p-4 text-center space-y-2 bg-obsidian w-full h-full">
+            <span class="text-xs font-bold text-amber-400">GIF file load nahi ho paayi</span>
+            <p id="demoFallbackPathText" class="text-[10px] font-mono-num text-slate-400 break-all"></p>
+            <p class="text-[11px] text-slate-300">Make sure `data/exercises.json` aur `data/gif_manifest.json` valid hain aur Live Server se open kar rahe ho.</p>
+          </div>
+        </div>
+
+        <!-- Focus Muscle Marking Banner -->
+        <div class="px-3 py-2 bg-volt/10 border-t border-volt/20 flex items-center justify-between gap-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-volt">Focus Marking:</span>
+          <span id="demoFocusMarkingText" class="text-xs font-bold text-white text-right">Chest • Front Delts • Triceps</span>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Instructions -->
+      <div class="space-y-1.5">
+        <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Beginner Step-by-Step Form</h4>
+        <ol id="demoStepsList" class="space-y-1.5 text-xs text-slate-200"></ol>
+      </div>
+
+      <!-- Mistake Warning Box -->
+      <div class="bg-amber-500/10 border border-amber-500/25 rounded-xl p-2.5">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-amber-400">⚠ Common Mistake To Avoid</p>
+        <p id="demoMistakeText" class="text-xs text-slate-300 mt-0.5">Avoid swinging momentum.</p>
+      </div>
+
+      <div class="flex gap-2">
+        <a id="demoYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-display font-extrabold text-xs flex items-center justify-center gap-1.5 transition-colors">
+          <span>▶</span> Watch Video Tutorial
+        </a>
+        <button onclick="closeDemoModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs">Done</button>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== MODAL 1: EDIT EXERCISE SETS / REPS / REST ==================== -->
@@ -688,7 +734,7 @@
           <label class="block text-[10px] font-bold uppercase text-slate-400">Gym Equipment Checklist</label>
           <button type="button" onclick="toggleAllEditEquipment()" class="text-[10px] font-bold text-volt hover:underline">Toggle All</button>
         </div>
-        <div id="editEquipmentGrid" class="grid grid-cols-2 gap-1.5 max-h-48 overflow-y-auto pr-1"></div>
+        <div id="editEquipmentGrid" class="grid grid-cols-1 gap-1.5 max-h-56 overflow-y-auto pr-1"></div>
       </div>
 
       <button onclick="saveProfileAndRegenerate()" class="w-full py-3 rounded-xl bg-volt hover:bg-voltDim text-obsidian font-display font-extrabold text-sm volt-glow">
@@ -756,85 +802,729 @@
   <div id="toastBanner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-volt text-obsidian px-4 py-2 rounded-full text-xs font-display font-extrabold shadow-xl volt-glow"></div>
 
   <script>
-    const STORAGE_KEY = 'ironpulse_pro_v2';
+    const STORAGE_KEY = 'PrFactory_gif_v4';
+    const GIF_BASE_PATH = 'assets/gifs/';
+
+    // Dataset JSON + Manifest Cache (data/exercises.json & data/gif_manifest.json)
+    let DATASET_EXERCISES = [];
+    let GIF_MANIFEST_BY_ID = {};
+
+    // Agar kisi exercise ka exact ID dataset mein alag ho toh yahan daal sakte ho
+   const EXERCISE_ID_OVERRIDES = {
+ 'Hack Squat Machine': '0743',
+  'Leg Press': '0739',
+  'Ab Crunch Machine': '0600'
+}
+
+    async function loadDatasetAndManifest() {
+      try {
+        const exRes = await fetch('data/exercises.json');
+        if (exRes.ok) {
+          const rawEx = (await exRes.text()).replace(/^\uFEFF/, '').trim();
+          if (rawEx.startsWith('[') || rawEx.startsWith('{')) {
+            const parsed = JSON.parse(rawEx);
+            DATASET_EXERCISES = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
+          }
+        }
+      } catch (err) {
+        console.warn('exercises.json load error:', err);
+      }
+
+      try {
+        const manRes = await fetch('data/gif_manifest.json');
+        if (manRes.ok) {
+          const rawMan = (await manRes.text()).replace(/^\uFEFF/, '').trim();
+          if (rawMan.startsWith('{')) {
+            GIF_MANIFEST_BY_ID = JSON.parse(rawMan);
+          }
+        }
+      } catch (err) {
+        console.warn('gif_manifest.json load error:', err);
+      }
+    }
+
+    const STOP_WORDS = new Set(['the', 'and', 'with', 'for', 'on', 'in', 'to', 'a', 'of', 'ext', 'machine', 'exercise', 'band', 'seated', 'standing']);
+
+    function normalizePhrase(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/push[\s-]?ups?/g, 'pushup')
+        .replace(/pull[\s-]?ups?/g, 'pullup')
+        .replace(/sit[\s-]?ups?/g, 'situp')
+        .replace(/[^a-z0-9\s]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function tokenizeExercise(str) {
+      return normalizePhrase(str)
+        .split(' ')
+        .filter(w => w && !STOP_WORDS.has(w))
+        .map(w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w));
+    }
+
+    function scoreCandidateMatch(exName, localMeta, item) {
+      const targetPhrase = normalizePhrase(exName);
+      const candidatePhrase = normalizePhrase(item.name);
+      if (!candidatePhrase) return -999;
+
+      const targetTokens = tokenizeExercise(exName);
+      const candTokens = tokenizeExercise(item.name);
+      if (!targetTokens.length || !candTokens.length) return -999;
+
+      const overlap = targetTokens.filter(t => candTokens.includes(t)).length;
+      if (overlap === 0) return -999;
+
+      let score = overlap * 4;
+
+      if (targetPhrase === candidatePhrase) score += 35;
+      if (overlap === targetTokens.length && overlap === candTokens.length) score += 20;
+      if (targetTokens.every(t => candTokens.includes(t))) score += 10;
+
+      const extraTokens = candTokens.filter(t => !targetTokens.includes(t));
+      score -= extraTokens.length * 1.5;
+
+      const reqList = localMeta?.req || [];
+      const isBodyweightOnly = reqList.length === 1 && reqList[0] === 'bodyweight';
+      const candEquip = normalizePhrase(`${item.equipment || ''} ${item.name}`);
+
+      if (isBodyweightOnly) {
+        if (/\b(dumbbell|barbell|cable|lever|smith|kettlebell|ez\s*bar|sled|band)\b/.test(candEquip)) {
+          score -= 35;
+        }
+        if (/\b(body\s*weight|bodyweight)\b/.test(candEquip)) score += 8;
+      }
+
+      if (reqList.includes('pec_deck') || /\b(pec\s*deck|machine\s*fly)\b/.test(targetPhrase)) {
+        if (/\b(lever|machine|butterfly|pec\s*deck)\b/.test(candEquip) && /\bfly\b/.test(candidatePhrase)) score += 22;
+        if (/\b(dumbbell|barbell|cable|stretch)\b/.test(candEquip)) score -= 25;
+      }
+
+      if (/\bplank\b/.test(targetPhrase)) {
+        if (/\bplank\b/.test(candidatePhrase)) score += 25;
+        else score -= 35;
+      }
+
+      if (/\bpushup\b/.test(targetPhrase)) {
+        if (/\bpushup\b/.test(candidatePhrase)) score += 25;
+        else score -= 35;
+      }
+
+      if (/\bface\s*pull\b/.test(targetPhrase)) {
+        if (/\bface\s*pull\b/.test(candidatePhrase)) score += 30;
+        else if (/\b(pull|row)\b/.test(candidatePhrase) && /\b(rear|delt|rope|face)\b/.test(candidatePhrase)) score += 12;
+        else score -= 25;
+      }
+
+      const isAbsTarget = (localMeta?.muscle === 'Abs & Core') || /\b(crunch|ab|core|plank|twist|situp)\b/.test(targetPhrase);
+      if (isAbsTarget) {
+        if (/\b(curl|bicep|tricep|hammer|row|press|fly|pec)\b/.test(candidatePhrase)) score -= 25;
+      }
+
+      const itemBody = normalizePhrase(item.body_part || item.target || '');
+      if (localMeta?.muscle && itemBody) {
+        const m = localMeta.muscle.toLowerCase();
+        if (m.includes('abs') && (itemBody.includes('waist') || itemBody.includes('ab') || itemBody.includes('core'))) score += 6;
+        if (m.includes('chest') && itemBody.includes('chest')) score += 6;
+        if (m.includes('back') && itemBody.includes('back')) score += 6;
+        if (m.includes('shoulder') && itemBody.includes('shoulder')) score += 6;
+        if (m.includes('leg') && (itemBody.includes('leg') || itemBody.includes('thigh') || itemBody.includes('glute') || itemBody.includes('calve'))) score += 6;
+        if (m.includes('arm') && (itemBody.includes('arm') || itemBody.includes('bicep') || itemBody.includes('tricep'))) score += 6;
+      }
+
+      return score;
+    }
+
+    function findInManifest(rawId) {
+      if (!rawId || !GIF_MANIFEST_BY_ID) return null;
+      const clean = String(rawId).trim();
+      const candidates = [
+        clean,
+        clean.replace(/^0+/, ''),
+        clean.padStart(4, '0'),
+        clean.padStart(5, '0')
+      ].filter(Boolean);
+
+      for (const k of candidates) {
+        if (GIF_MANIFEST_BY_ID[k]) {
+          return { key: k, fileName: GIF_MANIFEST_BY_ID[k] };
+        }
+      }
+      return null;
+    }
+
+    function resolveExerciseMedia(exName) {
+      let matchedItem = null;
+      const overrideId = String(EXERCISE_ID_OVERRIDES[exName] || '').trim();
+      const localMeta = EXERCISE_DB.find(e => e.name.toLowerCase() === String(exName || '').toLowerCase());
+
+      if (Array.isArray(DATASET_EXERCISES) && DATASET_EXERCISES.length) {
+        if (overrideId) {
+          matchedItem = DATASET_EXERCISES.find(item => {
+            const m = findInManifest(item.id);
+            return (m && m.key === overrideId) || String(item.id).trim() === overrideId;
+          });
+        }
+
+        if (!matchedItem) {
+          let bestScore = 0;
+          for (const item of DATASET_EXERCISES) {
+            const s = scoreCandidateMatch(exName, localMeta, item);
+            if (s > bestScore) {
+              bestScore = s;
+              matchedItem = item;
+            }
+          }
+        }
+      }
+
+      const candidateId = overrideId || (matchedItem ? matchedItem.id : '');
+      const foundManifest = findInManifest(candidateId);
+      const resolvedId = foundManifest ? foundManifest.key : String(candidateId || '');
+      const gifUrl = foundManifest ? `${GIF_BASE_PATH}${foundManifest.fileName}` : '';
+
+      return { matchedItem, resolvedId, gifUrl };
+    }
+
+    function getEquipmentSvg(id) {
+      const icons = {
+        barbell: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="14" x2="45" y2="14"/><rect x="8" y="6" width="4" height="16" rx="1" fill="currentColor" fill-opacity="0.25"/><rect x="14" y="8" width="3.5" height="12" rx="1" fill="currentColor" fill-opacity="0.18"/><rect x="30.5" y="8" width="3.5" height="12" rx="1" fill="currentColor" fill-opacity="0.18"/><rect x="36" y="6" width="4" height="16" rx="1" fill="currentColor" fill-opacity="0.25"/></svg>`,
+        dumbbell: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.4" stroke-linecap="round"><line x1="14" y1="14" x2="34" y2="14"/><rect x="7" y="8" width="4" height="12" rx="1" fill="currentColor" fill-opacity="0.25"/><rect x="11" y="10" width="3" height="8" rx="0.8"/><rect x="34" y="10" width="3" height="8" rx="0.8"/><rect x="37" y="8" width="4" height="12" rx="1" fill="currentColor" fill-opacity="0.25"/></svg>`,
+        bench: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17L24 12H39"/><path d="M15 15V23M34 12V23M12 23H18M31 23H37"/></svg>`,
+        cable: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 24V5H36V24"/><path d="M24 5V14M19 14H29"/><circle cx="24" cy="17" r="2"/></svg>`,
+        lat_pulldown: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24V5H32V24"/><path d="M25 5V10M18 10H32"/><path d="M16 18H24V24"/></svg>`,
+        seated_row: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24V6H20V24"/><path d="M14 18H24V24"/><path d="M24 18L33 14M20 14H33"/></svg>`,
+        t_bar: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="22" x2="38" y2="9"/><circle cx="10" cy="21" r="2.5" fill="currentColor" fill-opacity="0.3"/><rect x="33" y="6" width="5" height="9" rx="1" transform="rotate(-24 35 10)"/><line x1="29" y1="13" x2="39" y2="15"/></svg>`,
+        smith: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round"><line x1="14" y1="4" x2="14" y2="25"/><line x1="34" y1="4" x2="34" y2="25"/><line x1="7" y1="13" x2="41" y2="13"/><rect x="11.5" y="11" width="5" height="4" rx="0.8"/><rect x="31.5" y="11" width="5" height="4" rx="0.8"/></svg>`,
+        leg_press: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 23L22 14L33 20"/><path d="M22 14L35 6"/><line x1="32" y1="3" x2="39" y2="10" stroke-width="3"/></svg>`,
+        hack_squat: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="16" y1="24" x2="30" y2="5"/><path d="M16 17L24 14L27 24"/><line x1="12" y1="24" x2="22" y2="24"/></svg>`,
+        leg_ext: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15H24V24"/><path d="M24 15L36 11"/><circle cx="36" cy="11" r="2.2" fill="currentColor" fill-opacity="0.35"/></svg>`,
+        leg_curl: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14H28L34 22"/><path d="M14 14V24M26 14V24"/><circle cx="34" cy="22" r="2.2" fill="currentColor" fill-opacity="0.35"/></svg>`,
+        calf_machine: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="16" y1="4" x2="16" y2="24"/><line x1="32" y1="4" x2="32" y2="24"/><rect x="19" y="8" width="10" height="5" rx="1.5"/><path d="M20 24L27 19L35 24"/></svg>`,
+        pec_deck: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="24" y1="4" x2="24" y2="24"/><path d="M11 10L24 14L37 10"/><path d="M11 10V18M37 10V18"/></svg>`,
+        preacher: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24L24 9L34 13"/><path d="M24 9L28 24"/><line x1="28" y1="11" x2="38" y2="11"/></svg>`,
+        ab_machine: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 23V8H24"/><path d="M18 18H28V23"/><path d="M28 15C33 15 35 18 35 23"/></svg>`,
+        back_ext: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 23L22 14L35 10"/><path d="M22 14L26 23"/></svg>`,
+        dip_pullup: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round"><line x1="11" y1="4" x2="11" y2="25"/><line x1="37" y1="4" x2="37" y2="25"/><line x1="8" y1="6" x2="40" y2="6"/><line x1="11" y1="16" x2="20" y2="16"/><line x1="28" y1="16" x2="37" y2="16"/></svg>`,
+        ez_bar: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14H18L22 11L26 17L30 11L34 14H36"/><rect x="7" y="8" width="3.5" height="12" rx="1"/><rect x="37.5" y="8" width="3.5" height="12" rx="1"/></svg>`,
+        kettlebell: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10C19 6.5 29 6.5 29 10"/><circle cx="24" cy="17" r="7" fill="currentColor" fill-opacity="0.2"/></svg>`,
+        ab_wheel: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round"><line x1="10" y1="15" x2="38" y2="15"/><circle cx="24" cy="15" r="7" fill="currentColor" fill-opacity="0.2"/></svg>`,
+        bands: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round"><ellipse cx="20" cy="14" rx="9" ry="6"/><ellipse cx="28" cy="14" rx="9" ry="6"/></svg>`,
+        med_ball: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2"><circle cx="24" cy="14" r="8.5" fill="currentColor" fill-opacity="0.2"/><path d="M16 11C21 13 27 13 32 11M16 17C21 15 27 15 32 17"/></svg>`,
+        bodyweight: `<svg viewBox="0 0 48 28" class="w-8 h-5 stroke-current" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="6.5" r="2.5"/><path d="M14 13L24 11L34 13M24 11V18L17 24M24 18L31 24"/></svg>`
+      };
+      return icons[id] || icons.bodyweight;
+    }
 
     const GYM_EQUIPMENT_LIST = [
       { id: 'barbell', label: 'Barbell & Plates' },
       { id: 'dumbbell', label: 'Dumbbells' },
-      { id: 'bench', label: 'Adjustable Bench' },
+      { id: 'bench', label: 'Flat / Incline Bench' },
       { id: 'cable', label: 'Cable Crossover / Pulley' },
-      { id: 'lat_pulldown', label: 'Lat Pulldown / Row' },
+      { id: 'lat_pulldown', label: 'Lat Pulldown Machine' },
+      { id: 'seated_row', label: 'Seated Row Machine' },
+      { id: 't_bar', label: 'T-Bar Row Station' },
       { id: 'smith', label: 'Smith Machine' },
-      { id: 'leg_press', label: 'Leg Press / Hack Squat' },
+      { id: 'leg_press', label: 'Leg Press Machine' },
+      { id: 'hack_squat', label: 'Hack Squat Machine' },
+      { id: 'leg_ext', label: 'Leg Extension Machine' },
+      { id: 'leg_curl', label: 'Leg Curl Machine' },
+      { id: 'calf_machine', label: 'Calf Raise Machine' },
       { id: 'pec_deck', label: 'Pec Deck / Fly Machine' },
+      { id: 'preacher', label: 'Preacher Curl Bench' },
+      { id: 'ab_machine', label: 'Ab Crunch Machine' },
+      { id: 'back_ext', label: 'Hyperextension Bench' },
       { id: 'dip_pullup', label: 'Dip / Pull-Up Station' },
       { id: 'ez_bar', label: 'EZ Curl Bar' },
       { id: 'kettlebell', label: 'Kettlebells' },
+      { id: 'ab_wheel', label: 'Ab Roller Wheel' },
+      { id: 'bands', label: 'Resistance Bands' },
+      { id: 'med_ball', label: 'Medicine / Slam Ball' },
       { id: 'bodyweight', label: 'Bodyweight / Mat' }
     ];
 
     const FOCUS_MUSCLES = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Abs & Core'];
 
-    // Exercise Database with explicit required equipment IDs
-    const EXERCISE_DB = [
-      // Chest
-      { name: 'Barbell Bench Press', muscle: 'Chest', req: ['barbell', 'bench'], type: 'compound', avoid: ['shoulder'] },
-      { name: 'Incline Dumbbell Press', muscle: 'Chest', req: ['dumbbell', 'bench'], type: 'compound', avoid: [] },
-      { name: 'Smith Machine Incline Press', muscle: 'Chest', req: ['smith', 'bench'], type: 'compound', avoid: [] },
-      { name: 'Cable Chest Fly', muscle: 'Chest', req: ['cable'], type: 'isolation', avoid: [] },
-      { name: 'Pec Deck Machine Fly', muscle: 'Chest', req: ['pec_deck'], type: 'isolation', avoid: [] },
-      { name: 'Dumbbell Floor Press', muscle: 'Chest', req: ['dumbbell'], type: 'compound', avoid: ['shoulder'] },
-      { name: 'Chest Dips', muscle: 'Chest', req: ['dip_pullup'], type: 'compound', avoid: ['shoulder'] },
-      { name: 'Push-Ups', muscle: 'Chest', req: ['bodyweight'], type: 'compound', avoid: [] },
+    let EXERCISE_DB = [
+      // ==================== CHEST ====================
+      {
+        name: 'Barbell Bench Press', muscle: 'Chest', secondary: 'Front Delts, Triceps', req: ['barbell', 'bench'], type: 'compound', avoid: ['shoulder'],
+        tempo: '2s Lower • Touch Mid-Chest • 1s Press',
+        steps: ['Lie flat on the bench with eyes under the bar and feet planted firmly on the floor.', 'Grip slightly wider than shoulders, squeeze shoulder blades together, and lower bar to mid-chest.', 'Press the bar straight back up while keeping elbows tucked at ~45°.'],
+        mistake: 'Flaring elbows out at 90° or lifting your hips off the bench.'
+      },
+      {
+        name: 'Incline Barbell Bench Press', muscle: 'Chest', secondary: 'Upper Chest, Front Delts, Triceps', req: ['barbell', 'bench'], type: 'compound', avoid: ['shoulder'],
+        tempo: '2s Lower to Upper Chest • 1s Drive Up',
+        steps: ['Set bench to a 30° incline and position bar slightly in front of upper chest.', 'Unrack, lower bar smoothly to upper chest/collarbone area, and keep wrists stacked.', 'Press up without locking elbows violently.'],
+        mistake: 'Setting incline angle too high (above 45°).'
+      },
+      {
+        name: 'Decline Barbell Bench Press', muscle: 'Chest', secondary: 'Lower Chest, Triceps', req: ['barbell', 'bench'], type: 'compound', avoid: ['shoulder'],
+        tempo: '2s Lower to Lower Chest • 1s Press',
+        steps: ['Secure legs on decline bench and lower bar to lower chest line.', 'Keep chest lifted and press straight up.', 'Rack bar carefully with spotter or control.'],
+        mistake: 'Bouncing bar off lower chest.'
+      },
+      {
+        name: 'Flat Dumbbell Bench Press', muscle: 'Chest', secondary: 'Front Delts, Triceps', req: ['dumbbell', 'bench'], type: 'compound', avoid: ['shoulder'],
+        tempo: '2s Deep Stretch • 1s Press Together',
+        steps: ['Lie flat on bench with dumbbells at chest level and palms facing forward.', 'Press dumbbells upward slightly inward without clanging.', 'Lower slowly until elbows dip slightly below bench line.'],
+        mistake: 'Flaring elbows wide or rushing the negative.'
+      },
+      {
+        name: 'Incline Dumbbell Press', muscle: 'Chest', secondary: 'Upper Chest, Front Delts', req: ['dumbbell', 'bench'], type: 'compound', avoid: [],
+        tempo: '2s Lower • Deep Stretch • 1s Press Up',
+        steps: ['Set bench to a 30°–45° incline and rest back firmly against the pad.', 'Press dumbbells upward until they nearly touch above upper chest.', 'Lower slowly until elbows dip slightly below bench level for a chest stretch.'],
+        mistake: 'Setting bench angle too steep (60°+), shifting work onto front shoulders.'
+      },
+      {
+        name: 'Dumbbell Chest Fly', muscle: 'Chest', secondary: 'Inner Chest, Front Delts', req: ['dumbbell', 'bench'], type: 'isolation', avoid: ['shoulder'],
+        tempo: '2s Wide Arc Stretch • 1s Squeeze Up',
+        steps: ['Lie on flat bench holding dumbbells above chest with a slight soft bend in elbows.', 'Lower dumbbells out in a wide arc until chest stretches comfortably.', 'Bring weights back up along the same arc squeezing pecs.'],
+        mistake: 'Turning it into a press by bending elbows deeply.'
+      },
+      {
+        name: 'Smith Machine Flat Press', muscle: 'Chest', secondary: 'Front Delts, Triceps', req: ['smith', 'bench'], type: 'compound', avoid: [],
+        tempo: '2s Lower • 1s Pause • 1s Drive',
+        steps: ['Center bench under Smith bar at mid-chest level.', 'Lower bar smoothly to chest and press back up.', 'Twist bar to engage safety hooks.'],
+        mistake: 'Placing bench too far toward head or feet.'
+      },
+      {
+        name: 'Smith Machine Incline Press', muscle: 'Chest', secondary: 'Front Delts, Triceps', req: ['smith', 'bench'], type: 'compound', avoid: [],
+        tempo: '2s Lower • 1s Pause • 1s Drive',
+        steps: ['Place a 30° incline bench inside the Smith machine aligned with your upper chest.', 'Lower bar smoothly to collarbone height, then press back up.', 'Rotate wrists to lock safety hooks when finished.'],
+        mistake: 'Placing the bench too far forward or backward.'
+      },
+      {
+        name: 'Cable Chest Fly', muscle: 'Chest', secondary: 'Inner Chest, Front Delts', req: ['cable'], type: 'isolation', avoid: [],
+        tempo: '2s Open Stretch • 1s Squeeze Center',
+        steps: ['Set pulleys to chest height, grab handles, and step forward into a staggered stance.', 'With a soft bend in elbows, bring hands together in a wide hugging arc.', 'Squeeze chest for 1 second, then open arms slowly.'],
+        mistake: 'Bending elbows like a press instead of maintaining a wide hugging arc.'
+      },
+      {
+        name: 'Low-to-High Cable Fly', muscle: 'Chest', secondary: 'Upper Chest, Front Delts', req: ['cable'], type: 'isolation', avoid: [],
+        tempo: '2s Sweep Upward • 1s Squeeze Top',
+        steps: ['Set pulleys near bottom position, step forward, and sweep handles up in front of upper chest.', 'Squeeze upper pecs at top and lower with control.', 'Keep core braced throughout.'],
+        mistake: 'Shrugging shoulders up during the upward sweep.'
+      },
+      {
+        name: 'Pec Deck Machine Fly', muscle: 'Chest', secondary: 'Front Delts', req: ['pec_deck'], type: 'isolation', avoid: [],
+        tempo: '2s Control Back • 1s Peak Squeeze',
+        steps: ['Adjust seat so handles align with mid-chest and keep back flat on the pad.', 'Bring handles together smoothly in front of chest.', 'Return slowly without letting weight stack slam.'],
+        mistake: 'Letting shoulders roll forward at the end of the squeeze.'
+      },
+      {
+        name: 'Resistance Band Chest Fly', muscle: 'Chest', secondary: 'Front Delts', req: ['bands'], type: 'isolation', avoid: [],
+        tempo: '1s Squeeze Center • 2s Return',
+        steps: ['Anchor resistance band behind back at chest height and hold handles.', 'Bring hands together in front of chest with slight elbow bend.', 'Control return slowly.'],
+        mistake: 'Snapping arms back too quickly.'
+      },
+      {
+        name: 'Chest Dips', muscle: 'Chest', secondary: 'Triceps, Front Delts', req: ['dip_pullup'], type: 'compound', avoid: ['shoulder'],
+        tempo: '2s Lean & Lower • 1s Press Up',
+        steps: ['Grip parallel bars, lock arms, and lean your torso forward ~25°.', 'Lower until shoulders dip slightly below elbows.', 'Press back up while maintaining the forward lean.'],
+        mistake: 'Staying completely upright (which shifts load to triceps).'
+      },
+      {
+        name: 'Push-Ups', muscle: 'Chest', secondary: 'Triceps, Core, Front Delts', req: ['bodyweight'], type: 'compound', avoid: [],
+        tempo: '2s Chest to Floor • 1s Push',
+        steps: ['Hands slightly wider than shoulders, body in a straight plank from head to heels.', 'Lower chest until it hovers 1 inch above the floor with elbows at ~45°.', 'Push floor away to full arm extension.'],
+        mistake: 'Letting lower back sag or hips pike up.'
+      },
 
-      // Back
-      { name: 'Lat Pulldown', muscle: 'Back', req: ['lat_pulldown'], type: 'compound', avoid: [] },
-      { name: 'Seated Cable Row', muscle: 'Back', req: ['lat_pulldown'], type: 'compound', avoid: [] },
-      { name: 'Barbell Bent-Over Row', muscle: 'Back', req: ['barbell'], type: 'compound', avoid: ['lower_back'] },
-      { name: 'One-Arm Dumbbell Row', muscle: 'Back', req: ['dumbbell', 'bench'], type: 'compound', avoid: [] },
-      { name: 'Smith Machine Row', muscle: 'Back', req: ['smith'], type: 'compound', avoid: ['lower_back'] },
-      { name: 'Straight-Arm Cable Pulldown', muscle: 'Back', req: ['cable'], type: 'isolation', avoid: [] },
-      { name: 'Pull-Ups', muscle: 'Back', req: ['dip_pullup'], type: 'compound', avoid: [] },
-      { name: 'Dumbbell Pullover', muscle: 'Back', req: ['dumbbell', 'bench'], type: 'isolation', avoid: [] },
+      // ==================== BACK ====================
+      {
+        name: 'Lat Pulldown', muscle: 'Back', secondary: 'Biceps, Rear Delts', req: ['lat_pulldown'], type: 'compound', avoid: [],
+        tempo: '1s Pull to Collarbone • 2s Slow Return',
+        steps: ['Lock thighs under knee pad, grip bar wider than shoulders, and lean back slightly (15°).', 'Pull shoulder blades down and drive elbows toward your ribs until bar touches upper chest.', 'Control bar all the way back up for a full lat stretch.'],
+        mistake: 'Swinging torso back violently or pulling behind your neck.'
+      },
+      {
+        name: 'Close-Grip Lat Pulldown', muscle: 'Back', secondary: 'Biceps, Lower Lats', req: ['lat_pulldown'], type: 'compound', avoid: [],
+        tempo: '1s Pull to Chest • 2s Stretch Up',
+        steps: ['Attach V-bar or close grip, lean back slightly, and pull handle down to upper chest.', 'Squeeze lats at bottom and return smoothly.', 'Keep chest proud.'],
+        mistake: 'Rounding upper back forward at the top.'
+      },
+      {
+        name: 'Machine Seated Row', muscle: 'Back', secondary: 'Mid-Traps, Rear Delts, Biceps', req: ['seated_row'], type: 'compound', avoid: [],
+        tempo: '1s Pull to Midsection • 2s Stretch',
+        steps: ['Adjust chest pad and seat height, grip handles firmly.', 'Pull handles back squeezing shoulder blades together.', 'Return slowly without rounding lower back.'],
+        mistake: 'Shrugging shoulders or leaning too far back.'
+      },
+      {
+        name: 'Seated Cable Row', muscle: 'Back', secondary: 'Mid-Traps, Rear Delts, Biceps', req: ['lat_pulldown'], type: 'compound', avoid: [],
+        tempo: '1s Pull to Stomach • 2s Stretch Forward',
+        steps: ['Sit tall with chest lifted and knees slightly bent.', 'Pull handle into lower abdomen while squeezing shoulder blades together.', 'Extend arms forward slowly without rounding lower back.'],
+        mistake: 'Hunching shoulders up toward ears.'
+      },
+      {
+        name: 'Barbell Bent-Over Row', muscle: 'Back', secondary: 'Lats, Traps, Rear Delts, Biceps', req: ['barbell'], type: 'compound', avoid: ['lower_back'],
+        tempo: '1s Row to Waist • 2s Lower',
+        steps: ['Hinge hips back until torso is at ~45° with a completely flat spine.', 'Pull barbell into lower ribs by driving elbows back.', 'Lower smoothly to full arm extension.'],
+        mistake: 'Rounding lower back or standing up straight while rowing.'
+      },
+      {
+        name: 'T-Bar Row', muscle: 'Back', secondary: 'Mid-Back, Traps, Rear Delts, Biceps', req: ['t_bar'], type: 'compound', avoid: ['lower_back'],
+        tempo: '1s Pull to Chest/Ribs • 2s Control Down',
+        steps: ['Brace chest on pad (if chest-supported) or hinge with flat back, grip handles.', 'Pull weight up squeezing shoulder blades together.', 'Lower slowly without jerking.'],
+        mistake: 'Using momentum or shrugging neck.'
+      },
+      {
+        name: 'One-Arm Dumbbell Row', muscle: 'Back', secondary: 'Rear Delts, Biceps', req: ['dumbbell', 'bench'], type: 'compound', avoid: [],
+        tempo: '1s Pull Elbow to Hip • 2s Lower',
+        steps: ['Brace one hand and knee on a bench with back flat.', 'Pull dumbbell up toward your hip pocket.', 'Lower all the way down to stretch the lat.'],
+        mistake: 'Twisting torso upward to jerk the weight.'
+      },
+      {
+        name: 'Chest-Supported Dumbbell Row', muscle: 'Back', secondary: 'Mid-Traps, Rear Delts, Biceps', req: ['dumbbell', 'bench'], type: 'compound', avoid: [],
+        tempo: '1s Row • 2s Lower',
+        steps: ['Set incline bench to ~30°–45° and rest chest firmly against pad.', 'Row dumbbells back driving elbows past torso.', 'Lower slowly without letting shoulders drop.'],
+        mistake: 'Lifting chest off the bench pad.'
+      },
+      {
+        name: 'Smith Machine Row', muscle: 'Back', secondary: 'Traps, Rear Delts, Biceps', req: ['smith'], type: 'compound', avoid: ['lower_back'],
+        tempo: '1s Pull • 2s Control Down',
+        steps: ['Hinge hips back with flat spine and unlatch bar.', 'Row bar into midsection and squeeze upper back.', 'Lower smoothly to full arm extension.'],
+        mistake: 'Shrugging shoulders instead of driving elbows back.'
+      },
+      {
+        name: 'Back Hyperextensions', muscle: 'Back', secondary: 'Lower Back, Glutes, Hamstrings', req: ['back_ext'], type: 'isolation', avoid: ['lower_back'],
+        tempo: '2s Hinge Down • 1s Extend to Neutral',
+        steps: ['Position thighs on pad with ankles locked and hands across chest.', 'Lower torso smoothly until a gentle stretch is felt, then rise to neutral spine.', 'Avoid hyperextending past straight alignment.'],
+        mistake: 'Arching neck or bending past neutral at the top.'
+      },
+      {
+        name: 'Straight-Arm Cable Pulldown', muscle: 'Back', secondary: 'Tricep Long Head, Rear Delts', req: ['cable'], type: 'isolation', avoid: [],
+        tempo: '1s Sweep to Thighs • 2s Reach Up',
+        steps: ['Stand facing high pulley, hinge slightly forward with nearly straight arms.', 'Press bar down in an arc until it touches thighs.', 'Control back up to eye level.'],
+        mistake: 'Bending elbows and turning it into a tricep pushdown.'
+      },
+      {
+        name: 'Pull-Ups', muscle: 'Back', secondary: 'Biceps, Rear Delts, Core', req: ['dip_pullup'], type: 'compound', avoid: [],
+        tempo: '1s Chin Over Bar • 2s Full Hang',
+        steps: ['Grip bar slightly wider than shoulders and engage shoulder blades.', 'Pull chest up toward the bar by driving elbows down.', 'Lower all the way down until elbows straighten.'],
+        mistake: 'Doing half-reps without full bottom stretch.'
+      },
+      {
+        name: 'Chin-Ups', muscle: 'Back', secondary: 'Biceps, Lats, Core', req: ['dip_pullup'], type: 'compound', avoid: [],
+        tempo: '1s Pull Up • 2s Slow Lower',
+        steps: ['Grip bar shoulder-width with palms facing you.', 'Pull chest toward bar driving elbows down and back.', 'Lower smoothly to full extension.'],
+        mistake: 'Kipping or swinging legs.'
+      },
+      {
+        name: 'Dumbbell Pullover', muscle: 'Back', secondary: 'Chest, Triceps, Serratus', req: ['dumbbell', 'bench'], type: 'isolation', avoid: [],
+        tempo: '2s Overhead Stretch • 1s Pull Over Chest',
+        steps: ['Lie on flat bench holding one dumbbell above chest.', 'Lower dumbbell behind head with slight elbow bend for a lat stretch.', 'Pull back over chest using lats.'],
+        mistake: 'Arching lower back excessively off the bench.'
+      },
+      {
+        name: 'Kettlebell Bent-Over Row', muscle: 'Back', secondary: 'Lats, Rear Delts, Biceps', req: ['kettlebell'], type: 'compound', avoid: ['lower_back'],
+        tempo: '1s Pull to Ribs • 2s Lower',
+        steps: ['Hinge hips back with flat spine and kettlebells in hands.', 'Row kettlebells toward lower ribs squeezing back.', 'Lower under full control.'],
+        mistake: 'Rounding spine.'
+      },
 
-      // Shoulders
-      { name: 'Seated Dumbbell Shoulder Press', muscle: 'Shoulders', req: ['dumbbell', 'bench'], type: 'compound', avoid: [] },
-      { name: 'Barbell Overhead Press', muscle: 'Shoulders', req: ['barbell'], type: 'compound', avoid: ['shoulder', 'lower_back'] },
-      { name: 'Smith Machine Shoulder Press', muscle: 'Shoulders', req: ['smith', 'bench'], type: 'compound', avoid: ['shoulder'] },
-      { name: 'Dumbbell Lateral Raises', muscle: 'Shoulders', req: ['dumbbell'], type: 'isolation', avoid: [] },
-      { name: 'Cable Lateral Raises', muscle: 'Shoulders', req: ['cable'], type: 'isolation', avoid: [] },
-      { name: 'Cable Face Pulls', muscle: 'Shoulders', req: ['cable'], type: 'isolation', avoid: [] },
-      { name: 'Reverse Pec Deck Rear Delt', muscle: 'Shoulders', req: ['pec_deck'], type: 'isolation', avoid: [] },
-      { name: 'Pike Push-Ups', muscle: 'Shoulders', req: ['bodyweight'], type: 'compound', avoid: [] },
+      // ==================== SHOULDERS ====================
+      {
+        name: 'Seated Dumbbell Shoulder Press', muscle: 'Shoulders', secondary: 'Triceps, Upper Chest', req: ['dumbbell', 'bench'], type: 'compound', avoid: [],
+        tempo: '1s Press Overhead • 2s Lower to Ears',
+        steps: ['Sit upright (85° bench) with back pressed flat against pad and dumbbells at ear height.', 'Press dumbbells overhead until arms extend cleanly.', 'Lower slowly back to ear level.'],
+        mistake: 'Arching lower back off the pad.'
+      },
+      {
+        name: 'Barbell Overhead Press', muscle: 'Shoulders', secondary: 'Triceps, Core, Upper Chest', req: ['barbell'], type: 'compound', avoid: ['shoulder', 'lower_back'],
+        tempo: '1s Press Up • 2s Lower to Collarbone',
+        steps: ['Stand tall, brace core and glutes, grip bar just outside shoulders.', 'Press bar straight overhead—tuck chin slightly as bar passes face.', 'Lower under control back to collarbone.'],
+        mistake: 'Leaning back excessively due to weak core bracing.'
+      },
+      {
+        name: 'Smith Machine Shoulder Press', muscle: 'Shoulders', secondary: 'Triceps, Upper Chest', req: ['smith', 'bench'], type: 'compound', avoid: ['shoulder'],
+        tempo: '1s Press • 2s Lower to Chin Level',
+        steps: ['Sit upright inside Smith machine so bar lowers right in front of face.', 'Press up smoothly and lower to chin height.', 'Keep core tight throughout.'],
+        mistake: 'Lowering the bar behind your head.'
+      },
+      {
+        name: 'Kettlebell Overhead Press', muscle: 'Shoulders', secondary: 'Triceps, Core', req: ['kettlebell'], type: 'compound', avoid: ['shoulder'],
+        tempo: '1s Press • 2s Rack Control',
+        steps: ['Start with kettlebell in rack position at shoulder, core braced.', 'Press straight overhead until arm locks out.', 'Lower smoothly back to rack.'],
+        mistake: 'Leaning sideways or flaring ribs.'
+      },
+      {
+        name: 'Dumbbell Lateral Raises', muscle: 'Shoulders', secondary: 'Traps', req: ['dumbbell'], type: 'isolation', avoid: [],
+        tempo: '1s Raise to Shoulder Height • 2s Lower',
+        steps: ['Stand tall holding dumbbells at sides with soft elbow bend.', 'Raise arms out to sides until elbows reach shoulder height.', 'Lower slowly against gravity.'],
+        mistake: 'Swinging hips or raising wrists higher than elbows.'
+      },
+      {
+        name: 'Cable Lateral Raises', muscle: 'Shoulders', secondary: 'Traps', req: ['cable'], type: 'isolation', avoid: [],
+        tempo: '1s Sweep Out • 2s Control In',
+        steps: ['Stand sideways to low pulley, raise arm out to shoulder level.', 'Keep constant tension and lower slowly.', 'Avoid shrugging traps.'],
+        mistake: 'Using momentum from your torso.'
+      },
+      {
+        name: 'Dumbbell Front Raises', muscle: 'Shoulders', secondary: 'Upper Chest', req: ['dumbbell'], type: 'isolation', avoid: [],
+        tempo: '1s Raise to Eye Level • 2s Lower',
+        steps: ['Hold dumbbells in front of thighs with slight elbow bend.', 'Raise arms forward to shoulder/eye height.', 'Lower slowly without swinging.'],
+        mistake: 'Leaning backward to lift heavy weights.'
+      },
+      {
+        name: 'Cable Front Raises', muscle: 'Shoulders', secondary: 'Front Delts', req: ['cable'], type: 'isolation', avoid: [],
+        tempo: '1s Lift • 2s Control Down',
+        steps: ['Face away or toward low cable, lift straight handle to shoulder height.', 'Pause briefly and lower under control.', 'Keep core tight.'],
+        mistake: 'Using torso swing.'
+      },
+      {
+        name: 'Cable Face Pulls', muscle: 'Shoulders', secondary: 'Rear Delts, Mid-Traps, Rotator Cuff', req: ['cable'], type: 'isolation', avoid: [],
+        tempo: '1s Pull to Forehead • 2s Extend',
+        steps: ['Set rope at eye height, pull rope toward forehead while pulling ends apart.', 'Squeeze rear shoulders for 1 second.', 'Extend arms forward smoothly.'],
+        mistake: 'Pulling low toward chest instead of forehead height.'
+      },
+      {
+        name: 'Reverse Pec Deck Rear Delt', muscle: 'Shoulders', secondary: 'Rhomboids, Mid-Traps', req: ['pec_deck'], type: 'isolation', avoid: [],
+        tempo: '1s Open Wide • 2s Control Forward',
+        steps: ['Sit facing pad with chest supported and sweep arms backward in a wide arc.', 'Pause at peak contraction and return slowly.', 'Keep shoulders down away from ears.'],
+        mistake: 'Bending elbows excessively.'
+      },
+      {
+        name: 'Bent-Over Dumbbell Rear Delt Fly', muscle: 'Shoulders', secondary: 'Rear Delts, Traps', req: ['dumbbell'], type: 'isolation', avoid: ['lower_back'],
+        tempo: '1s Raise Out • 2s Lower',
+        steps: ['Hinge torso forward with flat back and dumbbells hanging below chest.', 'Raise arms out to sides leading with elbows.', 'Lower slowly.'],
+        mistake: 'Standing too upright or jerking.'
+      },
+      {
+        name: 'Pike Push-Ups', muscle: 'Shoulders', secondary: 'Triceps, Upper Chest', req: ['bodyweight'], type: 'compound', avoid: [],
+        tempo: '2s Head Toward Floor • 1s Press Back',
+        steps: ['Form an inverted V with hips high and hands shoulder-width apart.', 'Lower crown of head toward floor ahead of hands.', 'Press back up into inverted V.'],
+        mistake: 'Flaring elbows straight out.'
+      },
 
-      // Legs
-      { name: 'Barbell Back Squat', muscle: 'Legs', req: ['barbell'], type: 'compound', avoid: ['lower_back', 'knee'] },
-      { name: 'Leg Press', muscle: 'Legs', req: ['leg_press'], type: 'compound', avoid: [] },
-      { name: 'Smith Machine Squat', muscle: 'Legs', req: ['smith'], type: 'compound', avoid: ['knee'] },
-      { name: 'Romanian Deadlift', muscle: 'Legs', req: ['barbell'], type: 'compound', avoid: ['lower_back'] },
-      { name: 'Dumbbell Goblet Squat', muscle: 'Legs', req: ['dumbbell'], type: 'compound', avoid: [] },
-      { name: 'Kettlebell Goblet Squat', muscle: 'Legs', req: ['kettlebell'], type: 'compound', avoid: [] },
-      { name: 'Dumbbell Walking Lunges', muscle: 'Legs', req: ['dumbbell'], type: 'compound', avoid: ['knee'] },
-      { name: 'Standing Calf Raises', muscle: 'Legs', req: ['dumbbell'], type: 'isolation', avoid: [] },
-      { name: 'Bodyweight Split Squats', muscle: 'Legs', req: ['bodyweight'], type: 'compound', avoid: [] },
+      // ==================== LEGS ====================
+      {
+        name: 'Barbell Back Squat', muscle: 'Legs', secondary: 'Glutes, Hamstrings, Core', req: ['barbell'], type: 'compound', avoid: ['lower_back', 'knee'],
+        tempo: '2s Sit Deep • 1s Drive Through Midfoot',
+        steps: ['Rest bar across upper traps, stand shoulder-width with toes slightly out.', 'Brace core and sit hips back and down until thighs are at least parallel.', 'Drive upward through whole foot keeping knees aligned over toes.'],
+        mistake: 'Letting knees cave inward or heels lift off the floor.'
+      },
+      {
+        name: 'Leg Press', muscle: 'Legs', secondary: 'Glutes, Hamstrings', req: ['leg_press'], type: 'compound', avoid: [],
+        tempo: '2s Lower Sled • 1s Push (No Knee Lock)',
+        steps: ['Keep lower back glued flat to pad, feet shoulder-width on platform.', 'Lower sled until knees reach ~90°.', 'Press back up without snapping knees locked.'],
+        mistake: 'Lowering so deep that lower back curls off the seat.'
+      },
+      {
+        name: 'Hack Squat Machine', muscle: 'Legs', secondary: 'Quads, Glutes', req: ['hack_squat'], type: 'compound', avoid: ['knee'],
+        tempo: '2s Descend • 1s Drive Through Midfoot',
+        steps: ['Position shoulders under pads and back flat against backrest.', 'Squat down smoothly until thighs reach parallel or below.', 'Drive up without locking knees hard.'],
+        mistake: 'Heels lifting off the footplate.'
+      },
+      {
+        name: 'Smith Machine Squat', muscle: 'Legs', secondary: 'Glutes, Core', req: ['smith'], type: 'compound', avoid: ['knee'],
+        tempo: '2s Lower • 1s Drive Up',
+        steps: ['Place feet 6 inches ahead of bar line, squat down until thighs reach parallel.', 'Keep torso upright and drive through heels.', 'Lock bar hooks at top when finished.'],
+        mistake: 'Standing too far back under the bar.'
+      },
+      {
+        name: 'Leg Extension Machine', muscle: 'Legs', secondary: 'Quadriceps Isolation', req: ['leg_ext'], type: 'isolation', avoid: ['knee'],
+        tempo: '1s Extend & Squeeze • 2s Slow Lower',
+        steps: ['Align knee joint with machine pivot and adjust ankle pad above foot.', 'Extend legs smoothly and squeeze quads for 1 second.', 'Lower slowly without slamming stack.'],
+        mistake: 'Using heavy momentum or kicking legs up fast.'
+      },
+      {
+        name: 'Seated / Lying Leg Curl', muscle: 'Legs', secondary: 'Hamstrings, Calves', req: ['leg_curl'], type: 'isolation', avoid: [],
+        tempo: '1s Curl Heels Back • 2s Slow Stretch',
+        steps: ['Align knees with pivot and place pad just above heels.', 'Curl heels back squeezing hamstrings.', 'Return slowly to full leg extension.'],
+        mistake: 'Lifting hips off the seat/pad.'
+      },
+      {
+        name: 'Romanian Deadlift', muscle: 'Legs', secondary: 'Glutes, Lower Back', req: ['barbell'], type: 'compound', avoid: ['lower_back'],
+        tempo: '3s Hinge Hips Back • 1s Snap Hips Forward',
+        steps: ['Hold bar at hips with soft knees and flat spine.', 'Push hips straight back while sliding bar down thighs/shins until hamstrings stretch.', 'Drive hips forward and squeeze glutes at top.'],
+        mistake: 'Rounding lower back or bending knees like a squat.'
+      },
+      {
+        name: 'Dumbbell Romanian Deadlift', muscle: 'Legs', secondary: 'Hamstrings, Glutes', req: ['dumbbell'], type: 'compound', avoid: ['lower_back'],
+        tempo: '3s Hinge Back • 1s Stand Tall',
+        steps: ['Hold dumbbells in front of thighs with soft knees and flat spine.', 'Push hips back until hamstring stretch is felt.', 'Drive hips forward to stand tall.'],
+        mistake: 'Letting dumbbells drift far away from legs.'
+      },
+      {
+        name: 'Dumbbell Goblet Squat', muscle: 'Legs', secondary: 'Glutes, Core', req: ['dumbbell'], type: 'compound', avoid: [],
+        tempo: '2s Squat Deep • 1s Stand Tall',
+        steps: ['Hold dumbbell vertically under chin with elbows tucked.', 'Squat deep between knees with upright chest.', 'Drive through midfoot to stand tall.'],
+        mistake: 'Letting chest collapse forward.'
+      },
+      {
+        name: 'Kettlebell Goblet Squat', muscle: 'Legs', secondary: 'Glutes, Core', req: ['kettlebell'], type: 'compound', avoid: [],
+        tempo: '2s Lower • 1s Drive Up',
+        steps: ['Hold kettlebell by horns at chest height.', 'Descend into deep squat keeping heels flat.', 'Push upward evenly through both feet.'],
+        mistake: 'Knees caving inward on the ascent.'
+      },
+      {
+        name: 'Dumbbell Walking Lunges', muscle: 'Legs', secondary: 'Glutes, Calves, Balance', req: ['dumbbell'], type: 'compound', avoid: ['knee'],
+        tempo: '2s Controlled Lunge • 1s Step Through',
+        steps: ['Take a medium stride forward and lower back knee toward floor (both knees ~90°).', 'Keep torso upright and push through front heel to step forward.', 'Alternate legs smoothly.'],
+        mistake: 'Taking too short a step so front knee shoots past toes.'
+      },
+      {
+        name: 'Calf Raise Machine', muscle: 'Legs', secondary: 'Gastrocnemius & Soleus', req: ['calf_machine'], type: 'isolation', avoid: [],
+        tempo: '1s High Toe Squeeze • 2s Deep Heel Stretch',
+        steps: ['Place balls of feet on edge and shoulders under pads.', 'Lower heels down for a stretch, then press high onto toes.', 'Pause 1 second at top.'],
+        mistake: 'Bouncing rapidly at the bottom.'
+      },
+      {
+        name: 'Standing Calf Raises', muscle: 'Legs', secondary: 'Soleus, Ankles', req: ['dumbbell'], type: 'isolation', avoid: [],
+        tempo: '1s Tip-Toe Squeeze • 2s Heel Stretch',
+        steps: ['Stand on edge of step with balls of feet supported.', 'Lower heels below step for full stretch, then rise high onto toes.', 'Pause 1 second at top.'],
+        mistake: 'Bouncing fast without pausing.'
+      },
+      {
+        name: 'Bodyweight Split Squats', muscle: 'Legs', secondary: 'Glutes, Hip Flexors', req: ['bodyweight'], type: 'compound', avoid: [],
+        tempo: '2s Drop Back Knee • 1s Drive Up',
+        steps: ['Split stance with one foot 2–3 feet forward.', 'Lower straight down until back knee nears floor.', 'Drive through front foot to return.'],
+        mistake: 'Leaning torso too far forward.'
+      },
 
-      // Arms
-      { name: 'EZ Bar Bicep Curl', muscle: 'Arms', req: ['ez_bar'], type: 'isolation', avoid: [] },
-      { name: 'Barbell Bicep Curl', muscle: 'Arms', req: ['barbell'], type: 'isolation', avoid: [] },
-      { name: 'Dumbbell Hammer Curl', muscle: 'Arms', req: ['dumbbell'], type: 'isolation', avoid: [] },
-      { name: 'Incline Dumbbell Curl', muscle: 'Arms', req: ['dumbbell', 'bench'], type: 'isolation', avoid: [] },
-      { name: 'Cable Rope Tricep Pushdown', muscle: 'Arms', req: ['cable'], type: 'isolation', avoid: [] },
-      { name: 'EZ Bar Skull Crushers', muscle: 'Arms', req: ['ez_bar', 'bench'], type: 'isolation', avoid: [] },
-      { name: 'Overhead Dumbbell Tricep Ext', muscle: 'Arms', req: ['dumbbell'], type: 'isolation', avoid: [] },
-      { name: 'Bench Tricep Dips', muscle: 'Arms', req: ['dip_pullup'], type: 'compound', avoid: ['shoulder'] },
+      // ==================== ARMS ====================
+      {
+        name: 'EZ Bar Bicep Curl', muscle: 'Arms', secondary: 'Brachialis, Forearms', req: ['ez_bar'], type: 'isolation', avoid: [],
+        tempo: '1s Curl Up • 2s Slow Lower',
+        steps: ['Grip angled curves of EZ bar with elbows pinned tight to ribs.', 'Curl bar up toward shoulders without moving upper arms.', 'Lower slowly to full arm extension.'],
+        mistake: 'Swinging lower back or drifting elbows forward.'
+      },
+      {
+        name: 'Preacher Curl Machine / Bench', muscle: 'Arms', secondary: 'Bicep Peak, Brachialis', req: ['preacher'], type: 'isolation', avoid: [],
+        tempo: '1s Curl • 2s Slow Lower (No Full Lock Slam)',
+        steps: ['Rest upper arms/triceps flat on preacher pad and grip bar/EZ bar.', 'Curl weight up squeezing biceps at top.', 'Lower slowly under control.'],
+        mistake: 'Dropping weight fast at the bottom.'
+      },
+      {
+        name: 'Barbell Bicep Curl', muscle: 'Arms', secondary: 'Forearms', req: ['barbell'], type: 'isolation', avoid: [],
+        tempo: '1s Curl • 2s Control Down',
+        steps: ['Stand tall with underhand grip, elbows pinned at sides.', 'Curl bar up cleanly and squeeze biceps.', 'Lower under full control.'],
+        mistake: 'Using hip momentum.'
+      },
+      {
+        name: 'Dumbbell Hammer Curl', muscle: 'Arms', secondary: 'Brachioradialis, Forearms', req: ['dumbbell'], type: 'isolation', avoid: [],
+        tempo: '1s Curl Neutral Grip • 2s Lower',
+        steps: ['Hold dumbbells with palms facing each other (thumbs up).', 'Curl weights up toward shoulders keeping elbows still.', 'Lower slowly.'],
+        mistake: 'Swinging dumbbells using torso momentum.'
+      },
+      {
+        name: 'Incline Dumbbell Curl', muscle: 'Arms', secondary: 'Bicep Long Head', req: ['dumbbell', 'bench'], type: 'isolation', avoid: [],
+        tempo: '1s Curl • 3s Deep Stretch Down',
+        steps: ['Sit back on 45°–60° incline bench with arms hanging behind torso.', 'Curl dumbbells up while keeping elbows pointed at floor.', 'Lower fully for a deep bicep stretch.'],
+        mistake: 'Pulling elbows forward as you curl.'
+      },
+      {
+        name: 'Cable Bicep Curl', muscle: 'Arms', secondary: 'Biceps, Forearms', req: ['cable'], type: 'isolation', avoid: [],
+        tempo: '1s Curl • 2s Control Down',
+        steps: ['Stand facing low pulley with bar/handle, elbows pinned at sides.', 'Curl upward maintaining constant cable tension.', 'Lower slowly to full extension.'],
+        mistake: 'Stepping back too far or leaning torso.'
+      },
+      {
+        name: 'Cable Rope Tricep Pushdown', muscle: 'Arms', secondary: 'Lateral & Long Head Triceps', req: ['cable'], type: 'isolation', avoid: [],
+        tempo: '1s Press & Spread Rope • 2s Control Up',
+        steps: ['Pin elbows tight to ribs, push rope down and spread ends apart at bottom.', 'Lock out triceps for 1 second.', 'Allow forearms back up to 90° without moving elbows.'],
+        mistake: 'Flaring elbows out or rocking forward.'
+      },
+      {
+        name: 'Cable Straight Bar Pushdown', muscle: 'Arms', secondary: 'Triceps', req: ['cable'], type: 'isolation', avoid: [],
+        tempo: '1s Press Down • 2s Return to 90°',
+        steps: ['Grip straight bar overhand, keep elbows tucked at sides.', 'Press bar down until triceps lock out.', 'Return slowly to 90° elbow bend.'],
+        mistake: 'Hunching shoulders over the bar.'
+      },
+      {
+        name: 'Cable Overhead Tricep Ext', muscle: 'Arms', secondary: 'Tricep Long Head', req: ['cable'], type: 'isolation', avoid: [],
+        tempo: '2s Stretch Behind Head • 1s Extend',
+        steps: ['Face away from low cable holding rope overhead, lean slightly forward.', 'Extend arms overhead squeezing triceps.', 'Lower rope behind head for a deep stretch.'],
+        mistake: 'Flaring elbows wide.'
+      },
+      {
+        name: 'EZ Bar Skull Crushers', muscle: 'Arms', secondary: 'Tricep Long Head', req: ['ez_bar', 'bench'], type: 'isolation', avoid: [],
+        tempo: '2s Lower Behind Head • 1s Extend',
+        steps: ['Lie on flat bench holding EZ bar above chest.', 'Bend only at elbows to lower bar behind crown of head.', 'Extend elbows back up cleanly.'],
+        mistake: 'Flaring elbows wide out.'
+      },
+      {
+        name: 'Overhead Dumbbell Tricep Ext', muscle: 'Arms', secondary: 'Tricep Long Head', req: ['dumbbell'], type: 'isolation', avoid: [],
+        tempo: '2s Lower Behind Neck • 1s Press Up',
+        steps: ['Hold one dumbbell overhead with elbows pointing straight up.', 'Lower weight behind head, then extend arms smoothly overhead.', 'Keep core braced.'],
+        mistake: 'Letting elbows flare wide.'
+      },
+      {
+        name: 'Bench Tricep Dips', muscle: 'Arms', secondary: 'Front Delts, Chest', req: ['dip_pullup'], type: 'compound', avoid: ['shoulder'],
+        tempo: '2s Lower Hips • 1s Lock Out',
+        steps: ['Place hands on bench behind you, lower hips straight down close to bench until elbows reach 90°.', 'Push through palms to extend arms.', 'Keep shoulders down away from ears.'],
+        mistake: 'Hips drifting far forward from bench.'
+      },
+      {
+        name: 'Close-Grip Bench Press', muscle: 'Arms', secondary: 'Triceps, Inner Chest', req: ['barbell', 'bench'], type: 'compound', avoid: ['shoulder'],
+        tempo: '2s Lower • 1s Press Using Triceps',
+        steps: ['Grip bar shoulder-width apart with elbows tucked closer to torso.', 'Lower bar to lower chest and press up locking out triceps.', 'Keep wrists straight.'],
+        mistake: 'Gripping too narrow (which strains wrists).'
+      },
 
-      // Abs & Core
-      { name: 'Cable Rope Crunches', muscle: 'Abs & Core', req: ['cable'], type: 'isolation', avoid: [] },
-      { name: 'Hanging Knee Raises', muscle: 'Abs & Core', req: ['dip_pullup'], type: 'isolation', avoid: [] },
-      { name: 'Kettlebell Russian Twists', muscle: 'Abs & Core', req: ['kettlebell'], type: 'isolation', avoid: ['lower_back'] },
-      { name: 'Weighted Plank', muscle: 'Abs & Core', req: ['bodyweight'], type: 'isolation', avoid: [] },
-      { name: 'Bicycle Crunches', muscle: 'Abs & Core', req: ['bodyweight'], type: 'isolation', avoid: [] },
-      { name: 'Mountain Climbers', muscle: 'Abs & Core', req: ['bodyweight'], type: 'isolation', avoid: [] }
+      // ==================== ABS & CORE ====================
+      {
+        name: 'Ab Crunch Machine', muscle: 'Abs & Core', secondary: 'Obliques', req: ['ab_machine'], type: 'isolation', avoid: [],
+        tempo: '1s Crunch Forward • 2s Slow Return',
+        steps: ['Adjust seat and chest/shoulder pads, grip handles.', 'Curl ribcage toward pelvis contracting abs.', 'Return slowly without letting weight stack drop.'],
+        mistake: 'Pulling with arms instead of abs.'
+      },
+      {
+        name: 'Ab Wheel Rollout', muscle: 'Abs & Core', secondary: 'Shoulders, Lats, Serratus', req: ['ab_wheel'], type: 'compound', avoid: ['lower_back'],
+        tempo: '3s Roll Forward • 1s Pull Back With Abs',
+        steps: ['Kneel on mat holding wheel handles under shoulders with glutes and abs braced.', 'Roll forward slowly only as far as lower back stays flat.', 'Pull back to start using core tension.'],
+        mistake: 'Letting lower back sag toward the floor.'
+      },
+      {
+        name: 'Medicine Ball Slam', muscle: 'Abs & Core', secondary: 'Shoulders, Back, Full Body Power', req: ['med_ball'], type: 'compound', avoid: ['lower_back'],
+        tempo: 'Explosive Slam Down • Controlled Pick Up',
+        steps: ['Stand feet shoulder-width apart, lift ball overhead, and slam forcefully onto floor.', 'Hinge hips and bend knees as you slam rather than rounding back.', 'Pick ball up with flat spine and repeat.'],
+        mistake: 'Slamming a non-slam/bouncing ball that rebounds into face.'
+      },
+      {
+        name: 'Cable Rope Crunches', muscle: 'Abs & Core', secondary: 'Obliques', req: ['cable'], type: 'isolation', avoid: [],
+        tempo: '1s Crunch Ribs to Pelvis • 2s Return',
+        steps: ['Kneel facing high pulley holding rope beside ears.', 'Keep hips still and curl ribcage downward toward belly button.', 'Squeeze abs 1 second and return slowly.'],
+        mistake: 'Sitting hips back instead of flexing abs.'
+      },
+      {
+        name: 'Hanging Knee Raises', muscle: 'Abs & Core', secondary: 'Lower Abs, Hip Flexors', req: ['dip_pullup'], type: 'isolation', avoid: [],
+        tempo: '1s Curl Pelvis Up • 2s Lower Slowly',
+        steps: ['Hang from pull-up bar, lift knees toward chest while curling pelvis slightly upward.', 'Lower legs slowly without swinging.', 'Keep shoulders engaged.'],
+        mistake: 'Swinging legs with momentum.'
+      },
+      {
+        name: 'Hanging Leg Raises', muscle: 'Abs & Core', secondary: 'Lower Abs, Hip Flexors', req: ['dip_pullup'], type: 'isolation', avoid: [],
+        tempo: '1s Lift Straight Legs • 2s Slow Lower',
+        steps: ['Hang with straight legs, lift legs up toward parallel while curling pelvis.', 'Lower under strict control without swinging.', 'Keep core braced.'],
+        mistake: 'Jerking legs up with momentum.'
+      },
+      {
+        name: 'Kettlebell Russian Twists', muscle: 'Abs & Core', secondary: 'Obliques', req: ['kettlebell'], type: 'isolation', avoid: ['lower_back'],
+        tempo: '1s Rotate Left • 1s Rotate Right',
+        steps: ['Lean torso back 45° with flat spine, rotate ribcage side to side.', 'Keep core braced throughout.', 'Control each rotation.'],
+        mistake: 'Moving only arms while chest stays still.'
+      },
+      {
+        name: 'Weighted Plank', muscle: 'Abs & Core', secondary: 'Transverse Abdominis, Glutes', req: ['bodyweight'], type: 'isolation', avoid: [],
+        tempo: 'Hold 45–60 Seconds • Steady Breathing',
+        steps: ['Forearms and toes on floor, elbows directly under shoulders.', 'Squeeze glutes and brace abs hard keeping body in a straight line.', 'Breathe steadily without letting hips sag.'],
+        mistake: 'Letting lower back dip or hips rise too high.'
+      },
+      {
+        name: 'Bicycle Crunches', muscle: 'Abs & Core', secondary: 'Obliques, Rectus Abdominis', req: ['bodyweight'], type: 'isolation', avoid: [],
+        tempo: '1.5s Controlled Twist Per Side',
+        steps: ['Lie on back, bring right shoulder toward left knee while extending right leg.', 'Switch sides in slow controlled pedaling motion.', 'Keep lower back pressed to mat.'],
+        mistake: 'Pulling hard on your neck.'
+      },
+      {
+        name: 'Mountain Climbers', muscle: 'Abs & Core', secondary: 'Shoulders, Hip Flexors, Cardio', req: ['bodyweight'], type: 'isolation', avoid: [],
+        tempo: 'Fast Controlled Knee Drives • 30–45s',
+        steps: ['High plank position with hands under shoulders.', 'Drive one knee toward chest then switch legs smoothly.', 'Keep hips low and core tight.'],
+        mistake: 'Bouncing hips high in the air.'
+      }
     ];
 
     let appState = {
@@ -865,7 +1555,6 @@
       workoutHistory: []
     };
 
-    // Wizard Temp State
     let obStep = 1;
     let obDraft = {
       gender: 'male',
@@ -923,6 +1612,93 @@
       document.getElementById(id).classList.add('hidden');
     }
 
+    // ==================== GIF DEMO + DATASET LOOKUP ====================
+    function openExerciseDemo(exName) {
+      const localMeta = EXERCISE_DB.find(e => e.name.toLowerCase() === exName.toLowerCase());
+      const { matchedItem, resolvedId, gifUrl } = resolveExerciseMedia(exName);
+
+      const primary = localMeta ? localMeta.muscle : (matchedItem?.body_part || 'Target Muscle');
+      const secondary = localMeta ? localMeta.secondary : (matchedItem?.category || 'Stabilizers');
+
+      document.getElementById('demoExTitle').textContent = exName;
+      document.getElementById('demoDatasetMatchedName').textContent = matchedItem
+        ? `Dataset Match: #${resolvedId} • ${matchedItem.name}`
+        : (resolvedId ? `Dataset ID: #${resolvedId}` : '');
+
+      document.getElementById('demoPrimaryBadge').textContent = `Primary: ${primary}`;
+      document.getElementById('demoSecondaryBadge').textContent = `Secondary: ${secondary}`;
+
+      const eqNames = localMeta && localMeta.req ? localMeta.req.map(id => {
+        const item = GYM_EQUIPMENT_LIST.find(g => g.id === id);
+        return item ? item.label : id;
+      }).join(' + ') : (matchedItem?.equipment || 'Gym Equipment');
+      document.getElementById('demoEquipBadge').textContent = eqNames;
+
+      document.getElementById('demoTempoCue').textContent = `Tempo: ${localMeta ? localMeta.tempo : '2s Controlled • 1s Drive'}`;
+      document.getElementById('demoFocusMarkingText').textContent = `${primary} (Main) • ${secondary}`;
+
+      const datasetSteps = matchedItem?.instruction_steps?.en;
+      const stepsToRender = (localMeta && localMeta.steps) ? localMeta.steps : (datasetSteps || [
+        'Set up with stable posture, braced core, and neutral spine.',
+        'Control the weight through a full pain-free range of motion.'
+      ]);
+
+      document.getElementById('demoStepsList').innerHTML = stepsToRender.map((st, idx) => `
+        <li class="flex gap-2 bg-obsidian/80 border border-slate-800/90 rounded-xl p-2">
+          <span class="w-4 h-4 rounded-full bg-volt/15 text-volt font-mono-num font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+          <span>${st}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('demoMistakeText').textContent = localMeta ? localMeta.mistake : 'Avoid using momentum or swinging heavy weight.';
+
+      const query = encodeURIComponent(`${exName} proper form exercise tutorial`);
+      document.getElementById('demoYoutubeLink').href = `https://www.youtube.com/results?search_query=${query}`;
+
+      const imgEl = document.getElementById('demoGifPlayer');
+      const fallbackEl = document.getElementById('demoGifFallback');
+      const statusEl = document.getElementById('demoGifStatus');
+      const pathTextEl = document.getElementById('demoFallbackPathText');
+
+      pathTextEl.textContent = gifUrl ? `Looking for: ${gifUrl}` : 'No matching GIF ID found';
+
+      imgEl.classList.add('hidden');
+      fallbackEl.classList.add('hidden');
+      fallbackEl.classList.remove('flex');
+      statusEl.textContent = '● Loading GIF...';
+      statusEl.className = 'text-amber-400';
+
+      imgEl.onload = () => {
+        fallbackEl.classList.add('hidden');
+        fallbackEl.classList.remove('flex');
+        imgEl.classList.remove('hidden');
+        statusEl.textContent = '● Loop GIF Active';
+        statusEl.className = 'text-volt font-bold';
+      };
+
+      imgEl.onerror = () => {
+        imgEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+        fallbackEl.classList.add('flex');
+        statusEl.textContent = '● Fallback Mode';
+        statusEl.className = 'text-amber-400';
+      };
+
+      if (gifUrl) {
+        imgEl.src = gifUrl;
+      } else {
+        imgEl.onerror();
+      }
+
+      document.getElementById('demoModal').classList.remove('hidden');
+    }
+
+    function closeDemoModal() {
+      const imgEl = document.getElementById('demoGifPlayer');
+      imgEl.removeAttribute('src');
+      closeModal('demoModal');
+    }
+
     // ==================== ONBOARDING WIZARD LOGIC ====================
     function initOnboardingUI() {
       renderFocusChips();
@@ -947,9 +1723,15 @@
       grid.innerHTML = GYM_EQUIPMENT_LIST.map(eq => {
         const checked = selectedList.includes(eq.id);
         return `
-          <button type="button" onclick="${toggleFn.name}('${eq.id}')" class="py-2 px-2.5 rounded-xl text-[11px] font-semibold border text-left flex items-center gap-2 transition-all ${checked ? 'border-volt bg-volt/15 text-white' : 'border-slate-800 bg-obsidian text-slate-400'}">
+          <button type="button" onclick="${toggleFn.name}('${eq.id}')" class="p-2 rounded-xl text-[11px] font-semibold border text-left flex items-center gap-2.5 transition-all ${checked ? 'border-volt bg-volt/15 text-white' : 'border-slate-800 bg-obsidian text-slate-400 hover:border-slate-700'}">
+            <div class="w-11 h-9 rounded-lg flex items-center justify-center shrink-0 border ${checked ? 'bg-volt/15 border-volt/35 text-volt' : 'bg-surfaceElevated border-white/5 text-slate-400'}">
+              ${getEquipmentSvg(eq.id)}
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="block truncate leading-tight">${eq.label}</span>
+              <span class="text-[9px] font-mono-num uppercase tracking-wider ${checked ? 'text-volt' : 'text-slate-500'}">${checked ? 'Selected' : 'Tap to add'}</span>
+            </div>
             <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 ${checked ? 'bg-volt text-obsidian' : 'bg-slate-800 text-transparent'}">✓</span>
-            <span class="truncate">${eq.label}</span>
           </button>`;
       }).join('');
     }
@@ -1125,7 +1907,6 @@
       else if (goal === 'muscle_gain') { repRange = '8-12'; restSec = 75; }
       else if (goal === 'strength') { repRange = '4-6'; restSec = 120; baseSets = level === 'beginner' ? 3 : 4; }
 
-      // Exercise count scaled to 30 / 45 / 60 / 90 mins
       let exCount = 5;
       if (duration <= 30) exCount = 4;
       else if (duration === 45) exCount = 5;
@@ -1177,7 +1958,6 @@
           cursor++;
           safetyCounter++;
 
-          // Filter strictly by ticked gym equipment and injuries
           let pool = EXERCISE_DB.filter(e => {
             if (e.muscle !== m) return false;
             if (!exerciseMatchesEquipment(e, equipment)) return false;
@@ -1185,7 +1965,6 @@
             return !picked.some(p => p.name === e.name);
           });
 
-          // Fallback to bodyweight if user picked very minimal equipment for that muscle
           if (pool.length === 0) {
             pool = EXERCISE_DB.filter(e =>
               e.muscle === m &&
@@ -1286,7 +2065,8 @@
               <h4 class="font-display font-bold text-sm text-white mt-1 truncate">${ex.name}</h4>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="openEditExerciseModal(${appState.selectedPlanDayIdx}, ${exIdx})" class="px-2.5 py-1.5 rounded-xl bg-obsidian hover:bg-slate-800 border border-slate-700/80 text-[11px] font-semibold text-slate-200" title="Edit Sets/Reps/Rest">Edit</button>
+              <button onclick="openExerciseDemo('${ex.name.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-xl bg-volt/15 hover:bg-volt/25 border border-volt/30 text-[11px] font-bold text-volt" title="Form GIF Demo">Demo</button>
+              <button onclick="openEditExerciseModal(${appState.selectedPlanDayIdx}, ${exIdx})" class="px-2 py-1.5 rounded-xl bg-obsidian hover:bg-slate-800 border border-slate-700/80 text-[11px] font-semibold text-slate-200" title="Edit Sets/Reps">Edit</button>
               <button onclick="openSwapModal(${exIdx}, false)" class="p-2 rounded-xl bg-obsidian hover:bg-slate-800 border border-slate-700/80 text-cyanGlow" title="Swap Exercise">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
               </button>
@@ -1380,10 +2160,13 @@
         return matchesQuery && matchesEq;
       });
       document.getElementById('swapExerciseList').innerHTML = list.length ? list.map(e => `
-        <button onclick="selectSwapExercise('${e.name.replace(/'/g, "\\'")}', '${e.muscle}')" class="w-full text-left p-2.5 rounded-xl bg-obsidian hover:bg-slate-800 border border-slate-800 flex items-center justify-between transition-colors">
-          <span class="text-xs font-bold text-white">${e.name}</span>
-          <span class="text-[10px] font-bold text-cyanGlow bg-cyanGlow/10 px-2 py-0.5 rounded">${e.muscle}</span>
-        </button>
+        <div class="w-full p-2.5 rounded-xl bg-obsidian hover:bg-slate-800 border border-slate-800 flex items-center justify-between gap-2 transition-colors">
+          <button onclick="selectSwapExercise('${e.name.replace(/'/g, "\\'")}', '${e.muscle}')" class="flex-1 text-left">
+            <span class="text-xs font-bold text-white block">${e.name}</span>
+            <span class="text-[10px] text-cyanGlow">${e.muscle}</span>
+          </button>
+          <button onclick="openExerciseDemo('${e.name.replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-lg bg-volt/15 text-[10px] font-bold text-volt shrink-0">Demo</button>
+        </div>
       `).join('') : `<p class="text-xs text-slate-400 text-center py-4">No matching exercises. Toggle "All Exercises" or add custom below.</p>`;
     }
 
@@ -1521,7 +2304,7 @@
       const day = appState.plan[dayIdx];
       if (!day) return;
 
-      document.getElementById('workoutSessionDate').textContent = `${todayISO()} • Tap ✓ to start rest timer`;
+      document.getElementById('workoutSessionDate').textContent = `${todayISO()} • Tap Demo for form guide`;
 
       if (!appState.activeWorkoutData[dayIdx]) appState.activeWorkoutData[dayIdx] = {};
       const dayLog = appState.activeWorkoutData[dayIdx];
@@ -1539,17 +2322,18 @@
         return `
           <div class="glass-card rounded-2xl p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
-              <div>
+              <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-cyanGlow">${ex.muscle}</span>
                   ${isPR ? `<span class="text-[10px] font-mono-num font-black bg-volt text-obsidian px-1.5 py-0.5 rounded">🏆 NEW PR</span>` : ''}
                 </div>
-                <h3 class="font-display font-bold text-base text-white">${ex.name}</h3>
+                <h3 class="font-display font-bold text-base text-white truncate">${ex.name}</h3>
                 <p class="text-[11px] font-mono-num text-slate-400">Target: ${ex.sets} × ${ex.reps} ${lastSummary ? `• <span class="text-volt">Last: ${lastSummary}</span>` : ''}</p>
               </div>
-              <div class="flex items-center gap-1">
-                <button onclick="modifyWorkoutSetCount(${exIdx}, -1)" class="w-7 h-7 rounded-lg bg-obsidian border border-slate-700 text-xs font-bold text-slate-300">-Set</button>
-                <button onclick="modifyWorkoutSetCount(${exIdx}, 1)" class="w-7 h-7 rounded-lg bg-obsidian border border-slate-700 text-xs font-bold text-volt">+Set</button>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="openExerciseDemo('${ex.name.replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-lg bg-volt/15 border border-volt/30 text-[11px] font-bold text-volt">Demo</button>
+                <button onclick="modifyWorkoutSetCount(${exIdx}, -1)" class="px-2 py-1 rounded-lg bg-obsidian border border-slate-700 text-xs font-bold text-slate-300">-Set</button>
+                <button onclick="modifyWorkoutSetCount(${exIdx}, 1)" class="px-2 py-1 rounded-lg bg-obsidian border border-slate-700 text-xs font-bold text-volt">+Set</button>
               </div>
             </div>
 
@@ -1971,7 +2755,7 @@
       const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `ironpulse-backup-${todayISO()}.json`;
+      a.download = `PrFactory-backup-${todayISO()}.json`;
       a.click();
     }
 
@@ -2005,7 +2789,59 @@
       startSessionTimer();
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    function mapDatasetMuscle(bp) {
+      const s = String(bp || '').toLowerCase();
+      if (s.includes('chest')) return 'Chest';
+      if (s.includes('back')) return 'Back';
+      if (s.includes('shoulder')) return 'Shoulders';
+      if (s.includes('leg') || s.includes('thigh') || s.includes('glute') || s.includes('calve')) return 'Legs';
+      if (s.includes('arm') || s.includes('bicep') || s.includes('tricep') || s.includes('forearm')) return 'Arms';
+      if (s.includes('waist') || s.includes('ab') || s.includes('core')) return 'Abs & Core';
+      return 'Legs';
+    }
+
+    function mapDatasetEquipment(eq) {
+      const s = String(eq || '').toLowerCase();
+      if (s.includes('barbell')) return ['barbell'];
+      if (s.includes('dumbbell')) return ['dumbbell'];
+      if (s.includes('cable')) return ['cable'];
+      if (s.includes('kettlebell')) return ['kettlebell'];
+      if (s.includes('smith')) return ['smith'];
+      if (s.includes('lever') || s.includes('machine')) return ['leg_press', 'lat_pulldown', 'pec_deck'];
+      return ['bodyweight'];
+    }
+
+    function syncExercisesFromDataset() {
+      if (!Array.isArray(DATASET_EXERCISES) || !DATASET_EXERCISES.length) return;
+      const existingNames = new Set(EXERCISE_DB.map(e => e.name.toLowerCase()));
+      let added = 0;
+      for (const item of DATASET_EXERCISES) {
+        if (!item?.name) continue;
+        const titleCase = item.name.replace(/\b\w/g, c => c.toUpperCase());
+        if (existingNames.has(titleCase.toLowerCase())) continue;
+        if (!findInManifest(item.id)) continue;
+        EXERCISE_DB.push({
+          name: titleCase,
+          muscle: mapDatasetMuscle(item.body_part || item.target),
+          secondary: item.target || 'Supporting Muscles',
+          req: mapDatasetEquipment(item.equipment),
+          type: 'compound',
+          avoid: [],
+          tempo: '2s Controlled • 1s Peak Squeeze',
+          steps: Array.isArray(item.instruction_steps?.en) && item.instruction_steps.en.length
+            ? item.instruction_steps.en.slice(0, 4)
+            : ['Set up with stable posture and braced core.', 'Execute smoothly through full range of motion.'],
+          mistake: 'Avoid rushing reps or using excessive body momentum.'
+        });
+        existingNames.add(titleCase.toLowerCase());
+        added++;
+        if (added >= 120) break;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadDatasetAndManifest();
+      syncExercisesFromDataset();
       loadState();
       if (!appState.onboarded || !appState.plan || appState.plan.length === 0) {
         document.getElementById('onboardingScreen').classList.remove('hidden');
